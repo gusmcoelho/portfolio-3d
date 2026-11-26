@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Gustavo Moreira · Portfólio 3D Interativo</title>
+  <meta name="description"
+    content="Portfólio 3D interativo em Three.js com narração de Gustavo Moreira — Desenvolvedor de Sistemas, Automações & Vibe Coding (FATEC-SP)." />
+  <meta property="og:title" content="Gustavo Moreira · Portfólio 3D Interativo" />
+  <meta property="og:description"
+    content="Desenvolvedor de Sistemas, Automações & Vibe Coding · Java, Python, JavaScript e IA." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#040711" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <div class="viewport-shell" id="viewport-shell">
+    <div class="stage" id="stage" data-view="auto">
+      <canvas id="scene-canvas" aria-label="Cena 3D interativa do portfólio de Gustavo Moreira"></canvas>
+      <div class="vignette"></div>
+
+      <!-- Top Bar -->
+      <header class="top-bar">
+        <div class="brand-cluster">
+          <div class="brand-badge">GM</div>
+          <div class="brand-meta">
+            <span class="brand-name">GUSTAVO MOREIRA</span>
+            <span class="act-pill" id="act-pill">01 · IDENTIDADE</span>
+          </div>
+        </div>
+
+        <div class="top-controls">
+          <div class="view-switcher" role="group" aria-label="Modo de visualização">
+            <button type="button" class="view-btn active" data-mode="auto" title="Adaptar à tela">Auto</button>
+            <button type="button" class="view-btn" data-mode="portrait" title="Prévia Mobile 9:16">9:16</button>
+            <button type="button" class="view-btn" data-mode="desktop" title="Prévia Desktop PC">PC</button>
+          </div>
+          <button type="button" class="icon-btn" id="ambient-btn" title="Alternar áudio" aria-label="Alternar áudio">
+            Som
+          </button>
+          <button type="button" class="skip-btn" id="skip-btn">Explorar</button>
+        </div>
+      </header>
+
+      <!-- Subtitles (Karaoke ElevenLabs sync) -->
+      <div class="subtitle-wrap" id="subtitle-wrap" aria-live="polite"></div>
+
+      <!-- Interactive Scene Hint -->
+      <div class="orbit-hint hidden" id="orbit-hint">
+        Arraste para girar · Toque nos cards 3D
+      </div>
+
+      <!-- Playback HUD (Acts I - V) -->
+      <div class="player-hud" id="player-hud">
+        <button type="button" class="play-btn" id="play-btn">Pausar</button>
+        <div class="progress-wrap" id="progress-wrap" role="slider" aria-label="Progresso da apresentação" aria-valuemin="0"
+          aria-valuemax="100" aria-valuenow="0">
+          <div class="progress-fill" id="progress-fill"></div>
+          <div class="act-markers" aria-hidden="true">
+            <span style="left: 22.8%"></span>
+            <span style="left: 45.9%"></span>
+            <span style="left: 70.8%"></span>
+            <span style="left: 89.6%"></span>
+          </div>
+        </div>
+        <span class="time-label" id="time-label">00:00 / 00:44</span>
+      </div>
+
+      <!-- Interactive Portfolio Dock (Post-intro / Explore mode) -->
+      <nav class="portfolio-dock hidden" id="portfolio-dock" aria-label="Navegação do portfólio">
+        <button type="button" class="dock-btn" data-panel="about">Sobre</button>
+        <button type="button" class="dock-btn" data-panel="stack">Stack</button>
+        <button type="button" class="dock-btn" data-panel="projects">Projetos</button>
+        <button type="button" class="dock-btn" data-panel="contact">Contato</button>
+        <button type="button" class="dock-btn dock-replay" id="replay-dock-btn">↻ Replay</button>
+      </nav>
+
+      <!-- Detail Drawer (Opens on card click or dock tab) -->
+      <aside class="detail-drawer hidden" id="detail-drawer" aria-label="Detalhes do portfólio">
+        <div class="drawer-header">
+          <div>
+            <span class="drawer-eyebrow" id="drawer-eyebrow">DETALHES</span>
+            <h2 class="drawer-title" id="drawer-title">Título</h2>
+          </div>
+          <button type="button" class="drawer-close" id="drawer-close" aria-label="Fechar painel">✕</button>
+        </div>
+        <div class="drawer-body" id="drawer-body"></div>
+      </aside>
+
+      <!-- Start Overlay -->
+      <div class="start-overlay" id="start-overlay">
+        <div class="start-card">
+          <div class="avatar-ring">
+            <img src="assets/profile.png" alt="Gustavo Moreira" onerror="this.style.display='none'" />
+          </div>
+          <div class="start-tag">ASSIS, SP · FATEC-SP GTI (5/6)</div>
+          <h1 class="start-title">GUSTAVO MOREIRA</h1>
+          <p class="start-role">Desenvolvedor de Sistemas · Automações · Vibe Coding</p>
+          <p class="start-meta">Apresentação 3D interativa com narração ElevenLabs (44s)</p>
+
+          <div class="start-actions">
+            <button type="button" class="start-primary-btn" id="start-btn">
+              <span>▶ INICIAR APRESENTAÇÃO</span>
+            </button>
+            <button type="button" class="start-secondary-btn" id="start-explore-btn">
+              Pular para modo interativo →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Toast -->
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <audio id="narration-audio" src="assets/narracao.mp3" preload="auto"></audio>
+  <script src="vendor/three.min.js"></script>
+  <script src="assets/words-data.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
